@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Employee Salary Prediction</h2>
+
+        <form method="post">
+            Age:
+            <input type="number" name="Age" required><br><br>
+
+            Gender:
+            <select name="Gender" required>
+                {% for g in gender_options %}
+                <option value="{{ g }}">{{ g }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            Education Level:
+            <select name="Education Level" required>
+                {% for e in education_options %}
+                <option value="{{ e }}">{{ e }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            Job Title:
+            <select name="Job Title" required>
+                {% for j in job_options %}
+                <option value="{{ j }}">{{ j }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            Years of Experience:
+            <input type="number" name="Years of Experience" required><br><br>
+
+            <input type="submit" value="Predict Salary">
+        </form>
+
+        {% if prediction %}
+        <h3>Predicted Salary: {{ prediction }}$</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
